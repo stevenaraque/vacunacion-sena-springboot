@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+    <nav th:fragment="nav" class="navbar navbar-expand-lg navbar-sena">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/dashboard}">
+                <i class="bi bi-shield-plus me-2"></i>
+                <strong th:text="#{navbar.marca}">SENA CIMM</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/pacientes}">
+                            <i class="bi bi-people me-1"></i><span th:text="#{menu.pacientes}">Pacientes</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/vacunas}">
+                            <i class="bi bi-capsule me-1"></i><span th:text="#{menu.vacunas}">Vacunas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/registros}">
+                            <i class="bi bi-clipboard-data me-1"></i><span th:text="#{menu.registros}">Registros</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/usuarios}">
+                            <i class="bi bi-person-badge me-1"></i><span th:text="#{menu.usuarios}">Usuarios</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <button class="lang-selector dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-globe"></i> <span th:text="#{menu.idioma}">Idioma</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" th:href="@{''(lang=es)}">
+                                    <i class="bi bi-check2" th:if="${#locale.language == 'es'}"></i> 
+                                    Espanol
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{''(lang=en)}">
+                                    <i class="bi bi-check2" th:if="${#locale.language == 'en'}"></i> 
+                                    English
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-box-arrow-right me-1"></i><span th:text="#{navbar.cerrar_sesion}">Cerrar Sesion</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>
+
+<style>
+    .navbar-sena {
+        background: #39A900;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .navbar-sena .navbar-brand,
+    .navbar-sena .nav-link {
+        color: white !important;
+        font-weight: 500;
+    }
+    .navbar-sena .nav-link:hover {
+        color: #e0e0e0 !important;
+    }
+    .lang-selector {
+        color: white;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 20px;
+        padding: 4px 15px;
+        font-size: 0.85rem;
+    }
+    .lang-selector:hover {
+        background: rgba(255,255,255,0.25);
+    }
+</style>

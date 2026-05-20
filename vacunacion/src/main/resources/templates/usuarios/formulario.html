@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+        .form-card {
+            max-width: 600px;
+            margin: auto;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .form-header {
+            background: #39A900;
+            color: white;
+            padding: 20px;
+        }
+        .form-header h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .form-body {
+            padding: 25px;
+            background: white;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #39A900;
+            box-shadow: 0 0 0 0.2rem rgba(57, 169, 0, 0.25);
+        }
+        .input-group-text {
+            background: #f8f9fa;
+            border-right: none;
+        }
+        .input-group .form-control, .input-group .form-select {
+            border-left: none;
+        }
+        .btn-sena {
+            background: #39A900;
+            border: none;
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        .btn-sena:hover {
+            background: #2d8000;
+        }
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6c757d;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #39A900;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: nav}"></div>
+
+    <div class="container py-4">
+        <div class="form-card">
+            <div class="form-header">
+                <h4>
+                    <i class="bi bi-person-plus me-2" th:if="${usuario.id == null}"></i>
+                    <i class="bi bi-pencil-square me-2" th:if="${usuario.id != null}"></i>
+                    <span th:text="${usuario.id != null} ? 'Editar Usuario' : 'Nuevo Usuario'"></span>
+                </h4>
+            </div>
+            <div class="form-body">
+                <form th:action="${usuario.id != null} ? @{/usuarios/{id}(id=${usuario.id})} : @{/usuarios}" th:object="${usuario}" method="post">
+                    
+                    <div class="section-label">Informacion Personal</div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Nombres</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" th:field="*{nombres}" class="form-control" required placeholder="Ingrese nombres">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Apellidos</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" th:field="*{apellidos}" class="form-control" required placeholder="Ingrese apellidos">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Documento</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                            <input type="text" th:field="*{documento}" class="form-control" required placeholder="Numero de documento">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" th:field="*{email}" class="form-control" required placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+                    
+                    <div class="section-label">Credenciales de Acceso</div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-circle"></i></span>
+                            <input type="text" th:field="*{username}" class="form-control" required placeholder="Nombre de usuario">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" th:field="*{password}" class="form-control" required placeholder="Contrasena">
+                        </div>
+                    </div>
+                    
+                    <div class="section-label">Informacion Profesional</div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Rol</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                            <select th:field="*{rol}" class="form-select" required>
+                                <option value="">Seleccione rol</option>
+                                <option value="MEDICO">MEDICO</option>
+                                <option value="ENFERMERO">ENFERMERO</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Especialidad</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-award"></i></span>
+                            <input type="text" th:field="*{especialidad}" class="form-control" placeholder="Ej: Medicina General">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Institucion</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-building"></i></span>
+                            <input type="text" th:field="*{institucion}" class="form-control" required placeholder="Ej: Hospital General">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-sena btn-success text-white">
+                            <i class="bi bi-check-lg me-2"></i>Guardar
+                        </button>
+                        <a th:href="@{/usuarios}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg me-2"></i>Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

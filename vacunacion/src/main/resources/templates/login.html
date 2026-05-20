@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{login.titulo}">Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #39A900 0%, #1E4D78 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .login-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .login-header {
+            background: #39A900;
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+        }
+        .login-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .btn-login {
+            background: #39A900;
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-login:hover {
+            background: #2d8000;
+            transform: translateY(-2px);
+        }
+        .form-control:focus {
+            border-color: #39A900;
+            box-shadow: 0 0 0 0.2rem rgba(57, 169, 0, 0.25);
+        }
+        .input-icon {
+            position: relative;
+        }
+        .input-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        .input-icon input {
+            padding-left: 40px;
+        }
+        .lang-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .lang-selector .btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .lang-selector .btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .lang-selector .dropdown-menu {
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Selector de idioma -->
+    <div class="lang-selector dropdown">
+        <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-globe"></i> <span th:text="#{menu.idioma}">Idioma</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" th:href="@{?lang=es}"><i class="bi bi-check2" th:if="${#locale.language == 'es'}"></i> Español</a></li>
+            <li><a class="dropdown-item" th:href="@{?lang=en}"><i class="bi bi-check2" th:if="${#locale.language == 'en'}"></i> English</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card login-card">
+                    <div class="login-header">
+                        <i class="bi bi-shield-plus fs-1 mb-2"></i>
+                        <h3 th:text="#{app.titulo}">Sistema de Vacunacion</h3>
+                        <small>SENA CIMM</small>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/login}" method="post">
+                            <div th:if="${param.error}" class="alert alert-danger py-2">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>Usuario o contraseña incorrectos
+                            </div>
+                            <div th:if="${param.logout}" class="alert alert-success py-2">
+                                <i class="bi bi-check-circle-fill me-2"></i>Sesion cerrada
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" th:text="#{login.usuario}">Usuario</label>
+                                <div class="input-icon">
+                                    <i class="bi bi-person"></i>
+                                    <input type="text" name="username" class="form-control" required placeholder="Ingrese usuario">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" th:text="#{login.contrasena}">Contraseña</label>
+                                <div class="input-icon">
+                                    <i class="bi bi-lock"></i>
+                                    <input type="password" name="password" class="form-control" required placeholder="Ingrese contraseña">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-login btn-success w-100 text-white" th:text="#{login.boton}">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
+                            </button>
+                        </form>
+                        <div class="mt-3 text-center">
+                            <a th:href="@{/consulta}" class="text-decoration-none text-muted small">
+                                <i class="bi bi-search me-1"></i>Consulta publica
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
